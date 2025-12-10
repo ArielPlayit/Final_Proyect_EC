@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - UCI Store</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <style>
+    .checkout-steps { display: flex; justify-content: center; margin: var(--spacing-xl) 0; gap: var(--spacing-md); }
+    .step { display: flex; align-items: center; gap: var(--spacing-sm); }
+    .step-number { width: 32px; height: 32px; border-radius: 50%; background: var(--bg-light); display: flex; align-items: center; justify-content: center; font-weight: bold; }
+    .step.active .step-number { background: var(--primary-color); }
+    .step.completed .step-number { background: var(--success-color); color: white; }
+    .checkout-container { display: grid; grid-template-columns: 1fr 400px; gap: var(--spacing-xl); }
+    .checkout-form { background: var(--bg-white); padding: var(--spacing-xl); border: 1px solid var(--border-light); border-radius: var(--radius-md); }
+    @media (max-width: 1023px) {
+      .checkout-container { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-top">
+      <div class="container">
+        <div class="header-logo"><a href="../index.html"><span>🛒</span> UCI Store</a></div>
+        <a href="cart.html" class="header-icon-btn"><i>🛒</i><span class="cart-count">0</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 style="text-align:center;">Checkout</h1>
+    
+    <div class="checkout-steps">
+      <div class="step active"><div class="step-number">1</div><span>Dirección</span></div>
+      <div class="step"><div class="step-number">2</div><span>Envío</span></div>
+      <div class="step"><div class="step-number">3</div><span>Pago</span></div>
+      <div class="step"><div class="step-number">4</div><span>Revisar</span></div>
+    </div>
+
+    <div class="checkout-container">
+      <div class="checkout-form">
+        <form data-validate="true">
+          <h2>Dirección de Envío</h2>
+          <div class="form-group">
+            <label>Nombre Completo *</label>
+            <input type="text" required data-validate="name">
+          </div>
+          <div class="form-group">
+            <label>Dirección *</label>
+            <input type="text" required>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:var(--spacing-md);">
+            <div class="form-group">
+              <label>Ciudad *</label>
+              <input type="text" required>
+            </div>
+            <div class="form-group">
+              <label>Código Postal *</label>
+              <input type="text" required data-validate="zipcode">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Teléfono *</label>
+            <input type="tel" required data-validate="phone">
+          </div>
+
+          <div class="divider"></div>
+
+          <h2>Método de Envío</h2>
+          <div style="display:flex; flex-direction:column; gap:var(--spacing-sm);">
+            <label style="padding:var(--spacing-md); border:1px solid var(--border-color); border-radius:var(--radius-sm); cursor:pointer;">
+              <input type="radio" name="shipping" value="standard" checked>
+              <strong> Envío Estándar</strong> - GRATIS (5-7 días)
+            </label>
+            <label style="padding:var(--spacing-md); border:1px solid var(--border-color); border-radius:var(--radius-sm); cursor:pointer;">
+              <input type="radio" name="shipping" value="express">
+              <strong> Envío Express</strong> - $9.99 (2-3 días)
+            </label>
+          </div>
+
+          <div class="divider"></div>
+
+          <h2>Método de Pago</h2>
+          <div class="form-group">
+            <label>Número de Tarjeta *</label>
+            <input type="text" required data-validate="creditcard" maxlength="19" placeholder="1234 5678 9012 3456">
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr 100px; gap:var(--spacing-md);">
+            <div class="form-group">
+              <label>Mes *</label>
+              <select required>
+                <option value="">Mes</option>
+                ${Array.from({length:12}, (_,i) => `<option value="${i+1}">${String(i+1).padStart(2,'0')}</option>`).join('')}
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Año *</label>
+              <select required>
+                <option value="">Año</option>
+                ${Array.from({length:10}, (_,i) => `<option value="${25+i}">${2025+i}</option>`).join('')}
+              </select>
+            </div>
+            <div class="form-group">
+              <label>CVV *</label>
+              <input type="text" required data-validate="cvv" maxlength="4" placeholder="123">
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block" style="margin-top:var(--spacing-xl);">
+            Realizar Pedido
+          </button>
+        </form>
+      </div>
+
+      <aside>
+        <div class="card">
+          <h3>Resumen del Pedido</h3>
+          <div class="divider"></div>
+          <p><strong>Items en carrito:</strong> <span id="cart-items-count">0</span></p>
+          <p><strong>Subtotal:</strong> $<span id="checkout-subtotal">0.00</span></p>
+          <p><strong>Envío:</strong> $<span id="checkout-shipping">0.00</span></p>
+          <div class="divider"></div>
+          <p style="font-size:var(--font-size-xl); font-weight:bold;">
+            Total: $<span id="checkout-total">0.00</span>
+          </p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-bottom">
+      <div class="container"><p class="footer-copy">© 2025 UCI Store - Checkout Seguro 🔒</p></div>
+    </div>
+  </footer>
+
+  <script src="../js/products.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/validation.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    // Actualizar resumen
+    document.getElementById('cart-items-count').textContent = getCartCount();
+    document.getElementById('checkout-subtotal').textContent = getCartSubtotal().toFixed(2);
+    document.getElementById('checkout-shipping').textContent = getShippingCost().toFixed(2);
+    document.getElementById('checkout-total').textContent = getCartTotal().toFixed(2);
+    
+    // Si el carrito está vacío, redirigir
+    if (!hasItems()) {
+      alert('Tu carrito está vacío');
+      window.location.href = '../index.html';
+    }
+  </script>
+</body>
+</html>

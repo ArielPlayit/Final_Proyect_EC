@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Producto - UCI Store</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <link rel="stylesheet" href="../css/product.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-top">
+      <div class="container">
+        <button class="mobile-menu-toggle">☰</button>
+        <div class="header-logo"><a href="../index.html"><span class="logo-icon">🛒</span><span>UCI Store</span></a></div>
+        <div class="header-search">
+          <form class="search-form">
+            <input type="text" placeholder="Buscar...">
+            <button type="submit" class="search-btn"><span>🔍</span></button>
+          </form>
+        </div>
+        <div class="header-icons">
+          <button class="header-icon-btn"><i>👤</i></button>
+          <a href="cart.html" class="header-icon-btn"><i>🛒</i><span class="cart-count" style="display:none;">0</span></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <ul class="breadcrumb-list">
+        <li class="breadcrumb-item"><a href="../index.html">Inicio</a></li>
+        <li class="breadcrumb-item"><a href="category.html" id="category-link">Categoría</a></li>
+        <li class="breadcrumb-item active" id="product-breadcrumb">Producto</li>
+      </ul>
+    </div>
+
+    <div class="product-detail">
+      <!-- Galería de Imágenes -->
+      <div class="product-gallery">
+        <div class="gallery-thumbnails" id="thumbnails-container"></div>
+        <div class="gallery-main">
+          <img src="" alt="Producto" id="product-main-image">
+        </div>
+      </div>
+
+      <!-- Información del Producto -->
+      <div class="product-details-info">
+        <h1 class="product-title" id="product-title"></h1>
+        <p class="product-subtitle" id="product-brand"></p>
+        
+        <div class="product-rating" id="product-rating-container"></div>
+        
+        <div class="divider"></div>
+        
+        <div class="product-price-detail" id="price-container"></div>
+        
+        <div class="divider"></div>
+        
+        <div id="product-description" style="line-height: 1.6; margin-bottom: var(--spacing-lg);"></div>
+        
+        <div class="quantity-selector">
+          <label>Cantidad:</label>
+          <select id="quantity-select">
+            ${[1,2,3,4,5,6,7,8,9,10].map(n => `<option value="${n}">${n}</option>`).join('')}
+          </select>
+        </div>
+        
+        <div class="product-actions">
+          <button class="btn btn-primary btn-lg btn-block" id="add-to-cart-btn">
+            🛒 Añadir al Carrito
+          </button>
+          <button class="btn btn-secondary btn-lg btn-block" onclick="window.location.href='checkout.html'">
+            Comprar Ahora
+          </button>
+        </div>
+        
+        <div id="stock-info" style="margin-top: var(--spacing-md); font-size: var(--font-size-sm);"></div>
+        <div id="prime-info" style="margin-top: var(--spacing-sm);"></div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <div class="tab-buttons">
+        <button class="tab-button active" data-tab="description-tab">Descripción</button>
+        <button class="tab-button" data-tab="specs-tab">Especificaciones</button>
+        <button class="tab-button" data-tab="reviews-tab">Opiniones</button>
+      </div>
+      
+      <div class="tab-content active" id="description-tab">
+        <h3>Descripción del Producto</h3>
+        <p id="full-description"></p>
+        <h4>Características Principales:</h4>
+        <ul id="features-list"></ul>
+      </div>
+      
+      <div class="tab-content" id="specs-tab">
+        <h3>Especificaciones Técnicas</h3>
+        <table class="specs-table" id="specs-table"></table>
+      </div>
+      
+      <div class="tab-content" id="reviews-tab">
+        <h3>Opiniones de Clientes</h3>
+        <div class="reviews-list">
+          <div class="review-item">
+            <div class="review-header">
+              <div>
+                <p class="review-author">Juan Pérez</p>
+                <div class="stars">★★★★★</div>
+              </div>
+              <span class="review-date">15 dic 2024</span>
+            </div>
+            <p class="review-body">Excelente producto, llegó rápido y en perfectas condiciones. Muy recomendado.</p>
+          </div>
+          <div class="review-item">
+            <div class="review-header">
+              <div>
+                <p class="review-author">María González</p>
+                <div class="stars">★★★★☆</div>
+              </div>
+              <span class="review-date">10 dic 2024</span>
+            </div>
+            <p class="review-body">Buena calidad-precio. Cumple con lo esperado.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Productos Relacionados -->
+    <section class="related-products">
+      <h2 class="section-title">Productos Relacionados</h2>
+      <div class="related-products-grid" id="related-products-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-back-to-top" onclick="scrollToTop()"><span>Volver arriba ↑</span></div>
+    <div class="footer-bottom">
+      <div class="container"><p class="footer-copy">© 2025 UCI Store</p></div>
+    </div>
+  </footer>
+
+  <script src="../js/products.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    // Obtener ID del producto desde URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const productId = parseInt(urlParams.get('id')) || 1;
+    const product = getProductById(productId);
+    
+    if (product) {
+      // Título y breadcrumb
+      document.getElementById('product-title').textContent = product.name;
+      document.getElementById('product-brand').textContent = product.brand;
+      document.getElementById('product-breadcrumb').textContent = product.name;
+      document.title = `${product.name} - UCI Store`;
+      
+      // Galería
+      const mainImage = document.getElementById('product-main-image');
+      mainImage.src = product.images[0];
+      mainImage.alt = product.name;
+      
+      const thumbsContainer = document.getElementById('thumbnails-container');
+      thumbsContainer.innerHTML = product.images.map((img, idx) => `
+        <img src="${img}" alt="${product.name} ${idx+1}" 
+             class="thumbnail-image ${idx === 0 ? 'active' : ''}" 
+             data-image="${img}"
+             onclick="document.getElementById('product-main-image').src = this.dataset.image; 
+                      document.querySelectorAll('.thumbnail-image').forEach(t => t.classList.remove('active')); 
+                      this.classList.add('active');">
+      `).join('');
+      
+      // Rating
+      const ratingContainer = document.getElementById('product-rating-container');
+      ratingContainer.innerHTML = `
+        <div class="stars">
+          ${'★'.repeat(Math.floor(product.rating))}${'☆'.repeat(5-Math.floor(product.rating))}
+        </div>
+        <span style="margin-left: 8px;">${product.rating}</span>
+        <span style="margin-left: 8px; color: var(--text-secondary);">(${product.reviews.toLocaleString()} opiniones)</span>
+      `;
+      
+      // Precio
+      const discount = product.oldPrice ? Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100) : 0;
+      document.getElementById('price-container').innerHTML = `
+        <div class="price-detail-current">$${product.price.toFixed(2)}</div>
+        ${product.oldPrice ? `
+          <div class="price-detail-old">$${product.oldPrice.toFixed(2)}</div>
+          <div class="price-detail-discount">-${discount}%</div>
+        ` : ''}
+      `;
+      
+      // Descripción
+      document.getElementById('product-description').textContent = product.description;
+      document.getElementById('full-description').textContent = product.description;
+      
+      // Características
+      document.getElementById('features-list').innerHTML = product.features.map(f => `<li>${f}</li>`).join('');
+      
+      // Especificaciones
+      document.getElementById('specs-table').innerHTML = Object.entries(product.specs).map(([key, value]) => `
+        <tr><td>${key}</td><td>${value}</td></tr>
+      `).join('');
+      
+      // Stock
+      document.getElementById('stock-info').innerHTML = product.inStock 
+        ? '<span style="color: var(--success-color); font-weight: bold;">✓ En stock</span><br>Envío disponible'
+        : '<span style="color: var(--error-color); font-weight: bold;">✗ Agotado</span>';
+      
+      // Prime
+      if (product.prime) {
+        document.getElementById('prime-info').innerHTML = `
+          <div style="display: flex; align-items: center; gap: 8px; padding: 12px; background: #F0F8FF; border-radius: 8px;">
+            <span class="prime-badge">PRIME</span>
+            <span style="font-size: 13px;">Envío GRATIS y rápido</span>
+          </div>
+        `;
+      }
+      
+      // Botón añadir al carrito
+      document.getElementById('add-to-cart-btn').addEventListener('click', function() {
+        const qty = parseInt(document.getElementById('quantity-select').value);
+        addToCart(product, qty);
+      });
+      
+      // Productos relacionados
+      const related = getRelatedProducts(productId, 4);
+      document.getElementById('related-products-grid').innerHTML = related.map(p => `
+        <div class="product-card">
+          <a href="product.html?id=${p.id}" class="product-image">
+            <img src="${p.images[0]}" alt="${p.name}">
+          </a>
+          <div class="product-info">
+            <a href="product.html?id=${p.id}" class="product-name">${p.name}</a>
+            <div class="product-price">
+              <span class="price-current">$${p.price.toFixed(2)}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+  </script>
+</body>
+</html>

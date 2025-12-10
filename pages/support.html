@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atención al Cliente - UCI Store</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-top">
+      <div class="container">
+        <div class="header-logo"><a href="../index.html"><span>🛒</span> UCI Store</a></div>
+        <a href="cart.html" class="header-icon-btn"><i>🛒</i><span class="cart-count">0</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 style="text-align:center; margin:var(--spacing-xl) 0;">📞 Atención al Cliente</h1>
+
+    <div style="max-width:800px; margin:0 auto;">
+      <div class="card" style="text-align:center; margin-bottom:var(--spacing-xl);">
+        <h2>¿En qué podemos ayudarte?</h2>
+        <input type="text" placeholder="Buscar en ayuda..." style="margin-top:var(--spacing-md); padding:12px; font-size:var(--font-size-md);">
+      </div>
+
+      <h2>Preguntas Frecuentes</h2>
+      <div class="accordion">
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <span>¿Cómo puedo rastrear mi pedido?</span>
+            <span class="accordion-icon">▼</span>
+          </div>
+          <div class="accordion-content">
+            <div class="accordion-body">
+              Puedes rastrear tu pedido desde "Mi Cuenta" > "Mis Pedidos". También recibirás un email con el número de seguimiento.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <span>¿Cuál es la política de devoluciones?</span>
+            <span class="accordion-icon">▼</span>
+          </div>
+          <div class="accordion-content">
+            <div class="accordion-body">
+              Aceptamos devoluciones dentro de 30 días de la compra. El producto debe estar en su estado original.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <span>¿Ofrecen envío gratis?</span>
+            <span class="accordion-icon">▼</span>
+          </div>
+          <div class="accordion-content">
+            <div class="accordion-body">
+              Sí, todos los productos Prime tienen envío gratis. Para otros productos, el envío es gratis en pedidos superiores a $35.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <h2>Contáctanos</h2>
+      <form class="card" data-validate="true">
+        <div class="form-group">
+          <label>Nombre *</label>
+          <input type="text" required>
+        </div>
+        <div class="form-group">
+          <label>Email *</label>
+          <input type="email" required data-validate="email">
+        </div>
+        <div class="form-group">
+          <label>Asunto *</label>
+          <select required>
+            <option value="">Selecciona un tema</option>
+            <option>Consulta sobre pedido</option>
+            <option>Problema con producto</option>
+            <option>Devolución/Cambio</option>
+            <option>Facturación</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Mensaje *</label>
+          <textarea required rows="5"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg">Enviar Mensaje</button>
+      </form>
+
+      <div style="margin-top:var(--spacing-xl); padding:var(--spacing-lg); background:var(--bg-light); border-radius:var(--radius-md); text-align:center;">
+        <h3>Otros Canales de Contacto</h3>
+        <p>📞 <strong>Teléfono:</strong> 1-800-UCI-STORE</p>
+        <p>✉️ <strong>Email:</strong> soporte@ucistore.com</p>
+        <p>🕐 <strong>Horario:</strong> Lun-Vie 9am-8pm, Sáb-Dom 10am-6pm</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-back-to-top" onclick="scrollToTop()"><span>Volver arriba ↑</span></div>
+    <div class="footer-bottom">
+      <div class="container"><p class="footer-copy">© 2025 UCI Store</p></div>
+    </div>
+  </footer>
+
+  <script src="../js/products.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/validation.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

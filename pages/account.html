@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Cuenta - UCI Store</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <style>
+    .account-page { display: grid; grid-template-columns: 250px 1fr; gap: var(--spacing-xl); margin: var(--spacing-xl) 0; }
+    .account-menu { background: var(--bg-white); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: var(--spacing-md); }
+    .account-menu a { display: block; padding: var(--spacing-md); margin-bottom: var(--spacing-xs); border-radius: var(--radius-sm); text-decoration: none; color: var(--text-primary); }
+    .account-menu a:hover, .account-menu a.active { background: var(--primary-color); color: var(--text-primary); font-weight: bold; }
+    @media (max-width: 1023px) { .account-page { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-top">
+      <div class="container">
+        <div class="header-logo"><a href="../index.html"><span>🛒</span> UCI Store</a></div>
+        <a href="cart.html" class="header-icon-btn"><i>🛒</i><span class="cart-count">0</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Mi Cuenta</h1>
+    
+    <div class="account-page">
+      <aside class="account-menu">
+        <a href="#orders" class="active">📦 Mis Pedidos</a>
+        <a href="#wishlist">❤️ Lista de Deseos</a>
+        <a href="#addresses">📍 Direcciones</a>
+        <a href="#payment">💳 Métodos de Pago</a>
+        <a href="#settings">⚙️ Configuración</a>
+      </aside>
+
+      <div>
+        <div class="card">
+          <h2>Mis Pedidos</h2>
+          <div class="divider"></div>
+          <table style="width:100%; border-collapse:collapse;">
+            <thead>
+              <tr style="border-bottom:2px solid var(--border-color); text-align:left;">
+                <th style="padding:var(--spacing-md);">Pedido</th>
+                <th>Fecha</th>
+                <th>Total</th>
+                <th>Estado</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom:1px solid var(--border-light);">
+                <td style="padding:var(--spacing-md);">#UCI-12345</td>
+                <td>05 Dic 2024</td>
+                <td><strong>$299.99</strong></td>
+                <td><span class="badge badge-success">Entregado</span></td>
+                <td><a href="#">Ver detalles</a></td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--border-light);">
+                <td style="padding:var(--spacing-md);">#UCI-12344</td>
+                <td>28 Nov 2024</td>
+                <td><strong>$149.50</strong></td>
+                <td><span class="badge badge-primary">En tránsito</span></td>
+                <td><a href="#">Rastrear</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-bottom">
+      <div class="container"><p class="footer-copy">© 2025 UCI Store</p></div>
+    </div>
+  </footer>
+
+  <script src="../js/products.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

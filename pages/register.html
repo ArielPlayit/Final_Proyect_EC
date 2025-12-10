@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crear Cuenta - UCI Store</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <style>
+    .register-container { max-width: 450px; margin: var(--spacing-xl) auto; padding: var(--spacing-xl); background: var(--bg-white); border: 1px solid var(--border-light); border-radius: var(--radius-md); box-shadow: var(--shadow-md); }
+  </style>
+</head>
+<body>
+  <div class="register-container">
+    <div style="text-align:center; font-size:32px; margin-bottom:var(--spacing-lg);">🛒 <strong>UCI Store</strong></div>
+    <h1 style="text-align:center; margin-bottom:var(--spacing-lg);">Crear Cuenta</h1>
+    
+    <form data-validate="true">
+      <div class="form-group">
+        <label>Nombre Completo *</label>
+        <input type="text" required data-validate="name" placeholder="Juan Pérez">
+      </div>
+      <div class="form-group">
+        <label>Email *</label>
+        <input type="email" required data-validate="email" placeholder="tu@email.com">
+      </div>
+      <div class="form-group">
+        <label>Contraseña *</label>
+        <input type="password" required data-validate="password" placeholder="Mínimo 8 caracteres">
+        <small style="color:var(--text-secondary); font-size:var(--font-size-xs);">Debe contener mayúsculas, minúsculas y números</small>
+      </div>
+      <div class="form-group">
+        <label>Confirmar Contraseña *</label>
+        <input type="password" required data-validate="password-confirm">
+      </div>
+      <div class="form-group">
+        <label style="display:flex; align-items:center; gap:var(--spacing-sm); cursor:pointer;">
+          <input type="checkbox" required>
+          <span style="font-weight:normal;">Acepto los <a href="terms.html">términos y condiciones</a></span>
+        </label>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block btn-lg">Crear Cuenta</button>
+    </form>
+    
+    <div class="divider"></div>
+    
+    <p style="text-align:center; font-size:var(--font-size-sm);">
+      ¿Ya tienes cuenta? <a href="login.html">Inicia sesión aquí</a>
+    </p>
+    <p style="text-align:center; margin-top:var(--spacing-sm);">
+      <a href="../index.html">← Volver a la tienda</a>
+    </p>
+  </div>
+
+  <script src="../js/validation.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

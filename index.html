@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="UCI Store - Tu tienda en línea con las mejores ofertas en electrónicos, hogar, libros, ropa y más. Envío gratis con Prime.">
+  <title>UCI Store - Compra Online con las Mejores Ofertas</title>
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/product.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <!-- Header Top -->
+    <div class="header-top">
+      <div class="container">
+        <!-- Mobile Menu Toggle -->
+        <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Abrir menú">
+          ☰
+        </button>
+        
+        <!-- Logo -->
+        <div class="header-logo">
+          <a href="index.html">
+            <span class="logo-icon">🛒</span>
+            <span>UCI Store</span>
+          </a>
+        </div>
+        
+        <!-- Search Bar -->
+        <div class="header-search">
+          <form class="search-form" id="search-form">
+            <select class="search-categories" aria-label="Categorías">
+              <option value="all">Todas</option>
+              <option value="electronics">Electrónicos</option>
+              <option value="home">Hogar y Cocina</option>
+              <option value="books">Libros</option>
+              <option value="clothing">Ropa</option>
+              <option value="sports">Deportes</option>
+            </select>
+            <input 
+              type="text" 
+              id="search-input" 
+              placeholder="Buscar productos..." 
+              aria-label="Buscar productos"
+            >
+            <button type="submit" class="search-btn" id="search-btn" aria-label="Buscar">
+              <span class="search-icon">🔍</span>
+            </button>
+          </form>
+          <div id="search-suggestions"></div>
+        </div>
+        
+        <!-- Header Icons -->
+        <div class="header-icons">
+          <!-- Account -->
+          <div class="dropdown">
+            <button class="header-icon-btn" id="account-btn" aria-label="Mi cuenta">
+              <i>👤</i>
+              <div class="account-info">
+                <span class="account-greeting">Hola</span>
+                <span class="account-label">Mi Cuenta</span>
+              </div>
+            </button>
+            <div class="dropdown-menu" id="account-dropdown">
+              <a href="pages/login.html">Iniciar Sesión</a>
+              <a href="pages/register.html">Crear Cuenta</a>
+              <div class="dropdown-divider"></div>
+              <a href="pages/account.html">Mi Cuenta</a>
+              <a href="pages/account.html#orders">Mis Pedidos</a>
+              <a href="pages/account.html#wishlist">Lista de Deseos</a>
+            </div>
+          </div>
+          
+          <!-- Cart -->
+          <a href="pages/cart.html" class="header-icon-btn" aria-label="Carrito de compras">
+            <i>🛒</i>
+            <div class="cart-info">
+              <span class="cart-label">Carrito</span>
+            </div>
+            <span class="cart-count" style="display: none;">0</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Header Navigation -->
+    <nav class="header-nav">
+      <div class="container">
+        <button class="categories-dropdown-btn" id="categories-btn">
+          <span>📋</span>
+          <span>Todas las Categorías</span>
+          <span>▼</span>
+        </button>
+        
+        <div class="dropdown" style="position: relative;">
+          <div class="dropdown-menu" id="categories-dropdown" style="min-width: 250px;">
+            <a href="pages/category.html?cat=electronics">📱 Electrónicos</a>
+            <a href="pages/category.html?cat=home">🏠 Hogar y Cocina</a>
+            <a href="pages/category.html?cat=books">📚 Libros</a>
+            <a href="pages/category.html?cat=clothing">👕 Ropa</a>
+            <a href="pages/category.html?cat=sports">⚽ Deportes</a>
+          </div>
+        </div>
+        
+        <ul class="nav-menu">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="pages/category.html?deals=true">Ofertas del Día</a></li>
+          <li><a href="pages/category.html?prime=true">Prime</a></li>
+          <li><a href="pages/support.html">Atención al Cliente</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Hero Banner -->
+    <section class="hero-banner" style="background: linear-gradient(135deg, rgba(35, 47, 62, 0.92) 0%, rgba(35, 47, 62, 0.85) 100%), url('https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=1920&q=80') center/cover no-repeat; min-height: 450px; display: flex; align-items: center;">
+      <div class="container">
+        <div class="hero-content" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+          <span style="background: var(--primary-color); color: #000; padding: 6px 16px; border-radius: 20px; font-size: 14px; font-weight: bold; margin-bottom: 16px;">🔥 OFERTA POR TIEMPO LIMITADO</span>
+          <h1 class="hero-title" style="font-size: 52px; margin-bottom: 12px;">Cyber Week UCI 🎉</h1>
+          <p class="hero-subtitle" style="font-size: 20px; max-width: 600px;">Ofertas increíbles en electrónicos, hogar, moda y más. ¡No te lo pierdas!</p>
+          
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 16px; margin-top: 24px;">
+            <div class="promo-code" style="background: rgba(255,153,0,0.15); border: 2px dashed var(--primary-color); padding: 16px 32px; border-radius: 12px;">
+              <p style="margin: 0 0 8px 0; font-size: 14px; opacity: 0.9;">Usa el código promocional:</p>
+              <span class="promo-code-value" style="font-size: 28px; padding: 10px 24px; display: inline-block;">CYBERUCI25</span>
+              <p style="margin: 10px 0 0 0; font-size: 18px; font-weight: bold; color: var(--primary-color);">¡25% DE DESCUENTO!</p>
+            </div>
+            
+            <a href="pages/category.html?deals=true" class="hero-cta" style="padding: 18px 48px; font-size: 18px;">
+              <span>🛒 Comprar Ahora</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ofertas del Día -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">⏰ Ofertas del Día</h2>
+          <p class="section-subtitle">Aprovecha estos descuentos antes de que se acaben</p>
+          <div class="countdown-timer" id="countdown-timer"></div>
+        </div>
+        
+        <div class="products-grid" id="daily-deals-grid"></div>
+        
+        <div style="text-align: center; margin-top: var(--spacing-lg);">
+          <a href="pages/category.html?deals=true" class="btn btn-outline">
+            Ver Todas las Ofertas →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Productos Destacados -->
+    <section class="section bg-light">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">⭐ Productos Destacados</h2>
+          <p class="section-subtitle">Los más vendidos y mejor valorados</p>
+        </div>
+        
+        <div class="products-grid" id="featured-products-grid"></div>
+      </div>
+    </section>
+
+    <!-- Categorías Destacadas -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">🛍️ Compra por Categoría</h2>
+        </div>
+        
+        <div class="grid grid-4">
+          <a href="pages/category.html?cat=electronics" class="card category-card" style="text-decoration: none; background: linear-gradient(135deg, rgba(0,122,255,0.1), rgba(0,122,255,0.05)); border: 2px solid transparent; transition: all 0.3s ease;">
+            <div style="width: 80px; height: 80px; margin: 0 auto var(--spacing-md); border-radius: 50%; background: linear-gradient(135deg, #007AFF, #5856D6); display: flex; align-items: center; justify-content: center;">
+              <span style="font-size: 36px;">📱</span>
+            </div>
+            <h3 style="text-align: center; color: var(--text-primary);">Electrónicos</h3>
+            <p style="text-align: center; color: var(--text-secondary); font-size: var(--font-size-sm);">
+              Smartphones, laptops, tablets y más
+            </p>
+          </a>
+          
+          <a href="pages/category.html?cat=home" class="card category-card" style="text-decoration: none; background: linear-gradient(135deg, rgba(255,149,0,0.1), rgba(255,149,0,0.05)); border: 2px solid transparent; transition: all 0.3s ease;">
+            <div style="width: 80px; height: 80px; margin: 0 auto var(--spacing-md); border-radius: 50%; background: linear-gradient(135deg, #FF9500, #FF6B00); display: flex; align-items: center; justify-content: center;">
+              <span style="font-size: 36px;">🏠</span>
+            </div>
+            <h3 style="text-align: center; color: var(--text-primary);">Hogar y Cocina</h3>
+            <p style="text-align: center; color: var(--text-secondary); font-size: var(--font-size-sm);">
+              Electrodomésticos y utensilios
+            </p>
+          </a>
+          
+          <a href="pages/category.html?cat=books" class="card category-card" style="text-decoration: none; background: linear-gradient(135deg, rgba(52,199,89,0.1), rgba(52,199,89,0.05)); border: 2px solid transparent; transition: all 0.3s ease;">
+            <div style="width: 80px; height: 80px; margin: 0 auto var(--spacing-md); border-radius: 50%; background: linear-gradient(135deg, #34C759, #30B94D); display: flex; align-items: center; justify-content: center;">
+              <span style="font-size: 36px;">📚</span>
+            </div>
+            <h3 style="text-align: center; color: var(--text-primary);">Libros</h3>
+            <p style="text-align: center; color: var(--text-secondary); font-size: var(--font-size-sm);">
+              Best sellers, ficción y técnicos
+            </p>
+          </a>
+          
+          <a href="pages/category.html?cat=clothing" class="card category-card" style="text-decoration: none; background: linear-gradient(135deg, rgba(175,82,222,0.1), rgba(175,82,222,0.05)); border: 2px solid transparent; transition: all 0.3s ease;">
+            <div style="width: 80px; height: 80px; margin: 0 auto var(--spacing-md); border-radius: 50%; background: linear-gradient(135deg, #AF52DE, #5856D6); display: flex; align-items: center; justify-content: center;">
+              <span style="font-size: 36px;">👕</span>
+            </div>
+            <h3 style="text-align: center; color: var(--text-primary);">Ropa y Calzado</h3>
+            <p style="text-align: center; color: var(--text-secondary); font-size: var(--font-size-sm);">
+              Moda para toda la familia
+            </p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Banner Secundario -->
+    <section style="background: linear-gradient(90deg, #232F3E 0%, #37475A 100%); padding: var(--spacing-xl) 0;">
+      <div class="container">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-xl); flex-wrap: wrap;">
+          <div style="flex: 1; min-width: 300px;">
+            <img src="https://images.unsplash.com/photo-1607082349566-187342175e2f?w=500&h=300&fit=crop" alt="Promoción especial" style="width: 100%; border-radius: var(--radius-lg); box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+          </div>
+          <div style="flex: 1; min-width: 300px; color: white; text-align: center;">
+            <span style="background: #FF6B6B; color: white; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: bold;">NUEVO</span>
+            <h2 style="font-size: 32px; margin: 16px 0;">Envío GRATIS en tu primer pedido</h2>
+            <p style="opacity: 0.9; margin-bottom: 20px;">Usa el código <strong style="color: var(--primary-color);">WELCOME10</strong> y obtén 10% de descuento + envío gratis</p>
+            <a href="pages/category.html" class="btn btn-primary" style="padding: 14px 32px;">Explorar Productos →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recomendados para ti -->
+    <section class="section bg-light">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">💡 Recomendados para ti</h2>
+          <p class="section-subtitle">Productos seleccionados según tus intereses</p>
+        </div>
+        
+        <div class="products-grid" id="recommended-products-grid"></div>
+      </div>
+    </section>
+
+    <!-- Prime Benefits -->
+    <section class="section" style="background: linear-gradient(135deg, #00A8E1 0%, #00C1E0 100%);">
+      <div class="container">
+        <div style="text-align: center; color: white; max-width: 800px; margin: 0 auto;">
+          <h2 style="font-size: 36px; margin-bottom: var(--spacing-md);">✨ Únete a UCI Prime</h2>
+          <p style="font-size: var(--font-size-lg); margin-bottom: var(--spacing-lg); opacity: 0.95;">
+            Disfruta de envío gratis ilimitado, ofertas exclusivas y mucho más
+          </p>
+          <div class="grid grid-3" style="margin-bottom: var(--spacing-xl); text-align: left;">
+            <div style="background: rgba(255,255,255,0.1); padding: var(--spacing-lg); border-radius: var(--radius-md);">
+              <div style="font-size: 32px; margin-bottom: var(--spacing-sm);">📦</div>
+              <h4 style="margin-bottom: var(--spacing-sm);">Envío Gratis</h4>
+              <p style="font-size: var(--font-size-sm); opacity: 0.9; margin: 0;">En millones de productos sin mínimo de compra</p>
+            </div>
+            <div style="background: rgba(255,255,255,0.1); padding: var(--spacing-lg); border-radius: var(--radius-md);">
+              <div style="font-size: 32px; margin-bottom: var(--spacing-sm);">⚡</div>
+              <h4 style="margin-bottom: var(--spacing-sm);">Ofertas Exclusivas</h4>
+              <p style="font-size: var(--font-size-sm); opacity: 0.9; margin: 0;">Acceso anticipado a descuentos especiales</p>
+            </div>
+            <div style="background: rgba(255,255,255,0.1); padding: var(--spacing-lg); border-radius: var(--radius-md);">
+              <div style="font-size: 32px; margin-bottom: var(--spacing-sm);">🎁</div>
+              <h4 style="margin-bottom: var(--spacing-sm);">Beneficios Extra</h4>
+              <p style="font-size: var(--font-size-sm); opacity: 0.9; margin: 0;">Devoluciones extendidas y soporte prioritario</p>
+            </div>
+          </div>
+          <a href="pages/prime.html" class="btn btn-primary btn-lg">
+            Prueba Prime Gratis por 30 Días
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-back-to-top" onclick="scrollToTop()">
+      <span>Volver arriba ↑</span>
+    </div>
+    
+    <div class="footer-main">
+      <div class="container">
+        <div class="footer-content">
+          <!-- Conocenos -->
+          <div class="footer-column">
+            <h3>Conócenos</h3>
+            <ul class="footer-links">
+              <li><a href="pages/about.html">Acerca de UCI Store</a></li>
+              <li><a href="pages/careers.html">Trabaja con nosotros</a></li>
+              <li><a href="pages/press.html">Sala de prensa</a></li>
+              <li><a href="pages/sustainability.html">Sostenibilidad</a></li>
+            </ul>
+          </div>
+          
+          <!-- Servicio al Cliente -->
+          <div class="footer-column">
+            <h3>Servicio al Cliente</h3>
+            <ul class="footer-links">
+              <li><a href="pages/support.html">Centro de ayuda</a></li>
+              <li><a href="pages/shipping.html">Información de envío</a></li>
+              <li><a href="pages/returns.html">Devoluciones</a></li>
+              <li><a href="pages/track.html">Rastrear pedido</a></li>
+            </ul>
+          </div>
+          
+          <!-- Políticas -->
+          <div class="footer-column">
+            <h3>Políticas</h3>
+            <ul class="footer-links">
+              <li><a href="pages/privacy.html">Política de privacidad</a></li>
+              <li><a href="pages/terms.html">Términos y condiciones</a></li>
+              <li><a href="pages/cookies.html">Política de cookies</a></li>
+              <li><a href="pages/legal.html">Aviso legal</a></li>
+            </ul>
+          </div>
+          
+          <!-- Contacto -->
+          <div class="footer-column">
+            <h3>Contáctanos</h3>
+            <ul class="contact-info">
+              <li>
+                <i>📞</i>
+                <span>1-800-UCI-STORE</span>
+              </li>
+              <li>
+                <i>✉️</i>
+                <span>soporte@ucistore.com</span>
+              </li>
+              <li>
+                <i>🕐</i>
+                <span>Lun - Vie: 9am - 8pm<br>Sáb - Dom: 10am - 6pm</span>
+              </li>
+            </ul>
+            <div class="footer-social">
+              <a href="#" class="social-icon" aria-label="Facebook">📘</a>
+              <a href="#" class="social-icon" aria-label="Twitter">🐦</a>
+              <a href="#" class="social-icon" aria-label="Instagram">📷</a>
+              <a href="#" class="social-icon" aria-label="YouTube">📺</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <div class="container">
+        <div class="footer-bottom-content">
+          <a href="index.html" class="footer-logo">🛒 UCI Store</a>
+          
+          <ul class="footer-links-bottom">
+            <li><a href="pages/privacy.html">Privacidad</a></li>
+            <li><a href="pages/terms.html">Términos</a></li>
+            <li><a href="pages/sitemap.html">Mapa del sitio</a></li>
+            <li><a href="pages/accessibility.html">Accesibilidad</a></li>
+          </ul>
+          
+          <p class="footer-copy">
+            © 2025 UCI Store. Todos los derechos reservados. | Proyecto Académico
+          </p>
+          
+          <div class="payment-methods">
+            <div class="payment-icon">VISA</div>
+            <div class="payment-icon">MC</div>
+            <div class="payment-icon">AMEX</div>
+            <div class="payment-icon">PayPal</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chat Widget -->
+  <button class="chat-widget-btn" id="chat-widget-btn" aria-label="Abrir chat">
+    💬
+  </button>
+  
+  <div class="chat-window" id="chat-window">
+    <div class="chat-header">
+      <h3 class="chat-title">Chat de Soporte</h3>
+      <button class="chat-close" id="chat-close" aria-label="Cerrar chat">×</button>
+    </div>
+    <div class="chat-messages" id="chat-messages"></div>
+    <div class="chat-input-container">
+      <form id="chat-form">
+        <input 
+          type="text" 
+          id="chat-input" 
+          placeholder="Escribe tu mensaje..." 
+          required
+          autocomplete="off"
+        >
+        <button type="submit">Enviar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+  
+  <script>
+    // Renderizar productos en la página de inicio
+    document.addEventListener('DOMContentLoaded', function() {
+      // Ofertas del día
+      const dailyDeals = getDailyDeals(4);
+      const dealsGrid = document.getElementById('daily-deals-grid');
+      if (dealsGrid) {
+        dealsGrid.innerHTML = dailyDeals.map(product => createProductCard(product)).join('');
+      }
+      
+      // Productos destacados
+      const featuredProducts = getFeaturedProducts(6);
+      const featuredGrid = document.getElementById('featured-products-grid');
+      if (featuredGrid) {
+        featuredGrid.innerHTML = featuredProducts.map(product => createProductCard(product)).join('');
+      }
+      
+      // Recomendados
+      const recommendedProducts = getRecommendedProducts(6);
+      const recommendedGrid = document.getElementById('recommended-products-grid');
+      if (recommendedGrid) {
+        recommendedGrid.innerHTML = recommendedProducts.map(product => createProductCard(product)).join('');
+      }
+    });
+    
+    // Función auxiliar para crear tarjeta de producto (inline para index)
+    function createProductCard(product) {
+      const discount = product.oldPrice 
+        ? Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100) 
+        : 0;
+      
+      return `
+        <div class="product-card" data-product-id="${product.id}">
+          ${discount > 0 ? `<div class="product-badge discount">-${discount}%</div>` : ''}
+          ${product.prime ? '<div class="product-badge prime">Prime</div>' : ''}
+          
+          <a href="pages/product.html?id=${product.id}" class="product-image">
+            <img src="${product.images[0]}" alt="${product.name}" loading="lazy">
+          </a>
+          
+          <div class="product-info">
+            <a href="pages/product.html?id=${product.id}" class="product-name">${product.name}</a>
+            <p class="product-brand">${product.brand}</p>
+            
+            <div class="product-rating">
+              ${generateStarRating(product.rating)}
+              <span class="rating-count">(${product.reviews.toLocaleString()})</span>
+            </div>
+            
+            <div class="product-price">
+              <span class="price-current">$${product.price.toFixed(2)}</span>
+              ${product.oldPrice ? `<span class="price-old">$${product.oldPrice.toFixed(2)}</span>` : ''}
+            </div>
+            
+            ${product.inStock 
+              ? '<p class="stock-status in-stock">En stock</p>' 
+              : '<p class="stock-status out-of-stock">Agotado</p>'
+            }
+            
+            <button class="btn btn-primary btn-add-cart" onclick="handleAddToCartIndex(${product.id})">
+              <i>🛒</i> Añadir al carrito
+            </button>
+          </div>
+        </div>
+      `;
+    }
+    
+    function generateStarRating(rating) {
+      const fullStars = Math.floor(rating);
+      const hasHalfStar = rating % 1 >= 0.5;
+      const emptyStars = 5 - fullStars - (hasHalfStar ? 1 : 0);
+      
+      let stars = '';
+      for (let i = 0; i < fullStars; i++) stars += '<i class="star star-full">★</i>';
+      if (hasHalfStar) stars += '<i class="star star-half">★</i>';
+      for (let i = 0; i < emptyStars; i++) stars += '<i class="star star-empty">☆</i>';
+      
+      return `<div class="stars">${stars}<span class="rating-value">${rating}</span></div>`;
+    }
+    
+    function handleAddToCartIndex(productId) {
+      const product = getProductById(productId);
+      if (product) {
+        addToCart(product, 1);
+      }
+    }
+  </script>
+</body>
+</html>
